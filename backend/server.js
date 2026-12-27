@@ -1,171 +1,76 @@
 /** @format */
 
+require("dotenv").config();
+
 const express = require("express");
-
-const mysql = require("mysql2");
-
 const cors = require("cors");
 
 const app = express();
 
 app.use(cors());
-
 app.use(express.json());
 
-const db = mysql.createConnection({
-  host: "localhost",
-  password: "8008319427",
-  database: "productsData",
-  user: "root",
-});
-
-db.connect((err) => {
-  if (err) {
-    console.log("Error occured while connecting server to Database", err);
-  }
-  console.log("Connected to Database");
-});
+const db = require("./db");
 
 app.get("/", (req, res) => {
   res.send("Home Data");
 });
 
-//create acData Server
-
-app.get("/acData", (req, res) => {
-  db.query(`select * from acData;`, (err, acData) => {
-    if (err) {
-      console.log("Error occured while acData is retrived in server", err);
-    }
-    console.log("acData is retrived in server", acData);
-    res.send(acData);
-  });
+// Test Database Connection
+app.get("/test-db", async (req, res) => {
+  try {
+    const [rows] = await db.query("SHOW TABLES");
+    res.json(rows);
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ error: error.message });
+  }
 });
 
-//create bookData Server
-
-app.get("/bookData", (req, res) => {
-  db.query(`select * from bookData;`, (err, bookData) => {
-    if (err) {
-      console.log("Error occured while bookData is retrived in server", err);
+// Common function to retrieve table data
+const getTableData = (tableName) => {
+  return async (req, res) => {
+    try {
+      const [rows] = await db.query(`SELECT * FROM \`${tableName}\``);
+      console.log(`${tableName} retrieved successfully`);
+      res.json(rows);
+    } catch (error) {
+      console.log(`Error retrieving ${tableName}:`, error.message);
+      res.status(500).json({ error: error.message });
     }
-    console.log("bookData is retrived in server", bookData);
-    res.send(bookData);
-  });
-});
+  };
+};
 
-//create computerData Server
+// Product API Routes
 
-app.get("/computerData", (req, res) => {
-  db.query(`select * from computerData;`, (err, computerData) => {
-    if (err) {
-      console.log("Error occured while bookData is retrived in server", err);
-    }
-    console.log("bookData is retrived in server", computerData);
-    res.send(computerData);
-  });
-});
+app.get("/acData", getTableData("acData"));
 
-//create fridgeData Server
+app.get("/bookData", getTableData("bookData"));
 
-app.get("/fridgeData", (req, res) => {
-  db.query(`select * from fridgeData;`, (err, fridgeData) => {
-    if (err) {
-      console.log("Error occured while bookData is retrived in server", err);
-    }
-    console.log("bookData is retrived in server", fridgeData);
-    res.send(fridgeData);
-  });
-});
+app.get("/computerData", getTableData("computerData"));
 
-//create furnitureData Server
+app.get("/fridgeData", getTableData("fridgeData"));
 
-app.get("/furnitureData", (req, res) => {
-  db.query(`select * from furnitureData;`, (err, furnitureData) => {
-    if (err) {
-      console.log("Error occured while bookData is retrived in server", err);
-    }
-    console.log("bookData is retrived in server", furnitureData);
-    res.send(furnitureData);
-  });
-});
+app.get("/furnitureData", getTableData("furnitureData"));
 
-//create kitchenData Server
+app.get("/kitchenData", getTableData("kitchenData"));
 
-app.get("/kitchenData", (req, res) => {
-  db.query(`select * from kitchenData;`, (err, kitchenData) => {
-    if (err) {
-      console.log("Error occured while kitchenData is retrived in server", err);
-    }
-    console.log("bookData is retrived in server", kitchenData);
-    res.send(kitchenData);
-  });
-});
+app.get("/menData", getTableData("menData"));
 
-app.get("/menData", (req, res) => {
-  db.query(`select * from menData;`, (err, menData) => {
-    if (err) {
-      console.log("Error Occured while menData is retrived in server");
-    }
-    console.log("menData is retrieve Data in server", menData);
-    res.send(menData);
-  });
-});
+app.get("/mobileData", getTableData("mobileData"));
 
-app.get("/mobileData", (req, res) => {
-  db.query(`select * from mobileData;`, (err, mobileData) => {
-    if (err) {
-      console.log("Error Occured while mobileData is retrived in server");
-    }
-    console.log("menData is retrieve Data in server", mobileData);
-    res.send(mobileData);
-  });
-});
+app.get("/speakerData", getTableData("speakerData"));
 
-app.get("/speakerData", (req, res) => {
-  db.query(`select * from speakerData;`, (err, speakerData) => {
-    if (err) {
-      console.log("Error Occured while speakerData is retrived in server");
-    }
-    console.log("speakerData is retrieve Data in server", speakerData);
-    res.send(speakerData);
-  });
-});
+app.get("/tvData", getTableData("tvData"));
 
-app.get("/tvData", (req, res) => {
-  db.query(`select * from tvData;`, (err, tvData) => {
-    if (err) {
-      console.log("Error Occured while tvData is retrived in server");
-    }
-    console.log("tvData is retrieve Data in server", tvData);
-    res.send(tvData);
-  });
-});
+app.get("/watchData", getTableData("watches"));
 
-app.get("/watchData", (req, res) => {
-  db.query(`select * from watches;`, (err, watchData) => {
-    if (err) {
-      console.log("Error Occured while watchData is retrived in server");
-    }
-    console.log("watchData is retrieve Data in server", watchData);
-    res.send(watchData);
-  });
-});
+app.get("/womenData", getTableData("woman_wear"));
 
-app.get("/womenData", (req, res) => {
-  db.query(`select * from woman_wear;`, (err, womenData) => {
-    if (err) {
-      console.log(
-        "Error Occured while womenData is retrived data in server",
-        err,
-      );
-    }
-    console.log("womenData is retrieved in server");
-    res.send(womenData);
-  });
-});
+// Start Server
 
-let PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Server Creating");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
 });
