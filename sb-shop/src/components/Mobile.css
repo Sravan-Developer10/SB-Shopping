@@ -1,0 +1,13 @@
+/** @format */
+
+.mobile-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.mobile-single {
+  padding: 30px;
+  text-align: center;
+  color: rgb(25, 41, 26);
+}
