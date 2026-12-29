@@ -20,7 +20,7 @@ app.get("/", (req, res) => {
 app.get("/test-db", async (req, res) => {
   try {
     const [rows] = await db.query("SHOW TABLES");
-    res.json(rows);
+    res.send(rows);
   } catch (error) {
     console.log(error.message);
     res.status(500).json({ error: error.message });
@@ -31,7 +31,7 @@ app.get("/test-db", async (req, res) => {
 const getTableData = (tableName) => {
   return async (req, res) => {
     try {
-      const [rows] = await db.query(`SELECT * FROM \`${tableName}\``);
+      const [rows] = await db.query(`SELECT * FROM ${tableName};`);
       console.log(`${tableName} retrieved successfully`);
       res.json(rows);
     } catch (error) {

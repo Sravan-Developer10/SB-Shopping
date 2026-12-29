@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type JSX } from "react";
 
-import "./Mobile.css";
+import "./Products.css";
+
 type mobileDataType = {
   brand: string;
   category: string;
@@ -19,7 +20,7 @@ const Mobile = (): JSX.Element => {
   const [data, setData] = useState<mobileDataType[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/mobileData")
+    fetch("https://sb-shopping.onrender.com/mobileData")
       .then((resp) => {
         return resp.json();
       })
