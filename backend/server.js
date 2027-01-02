@@ -86,13 +86,13 @@ const tables = [
 
 app.get("/wholeproductsData", async (req, res) => {
   try {
-    const results = Promise.all(db.query(`select * from ${tables}`));
-    const allProducts = (await results).flatMap((results) => {
+    const results = await Promise.all(db.query(`select * from ${tables}`));
+    const allProducts = results.flatMap((results) => {
       return results[0];
     });
     res.json(allProducts);
   } catch (err) {
-    res.status(500).res.json({ error: error.message });
+    res.status(500).json({ error: error.message });
   }
 });
 const PORT = process.env.PORT || 5000;
