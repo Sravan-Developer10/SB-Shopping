@@ -65,7 +65,7 @@ app.get("/tvData", getTableData("tvData"));
 
 app.get("/watchData", getTableData("watches"));
 
-app.get("/womenData", getTableData("woman_wear"));
+app.get("/womenData", getTableData("Woman_Wear"));
 
 // Start Server
 
@@ -86,7 +86,9 @@ const tables = [
 
 app.get("/wholeproductsData", async (req, res) => {
   try {
-    const results = await Promise.all(db.query(`select * from \'${tables}\'`));
+    const results = await Promise.all(
+      tables.map((table) => db.query(`SELECT * FROM \`${table}\``)),
+    );
     const allProducts = results.flatMap(([rows]) => rows);
     res.json(allProducts);
   } catch (err) {
