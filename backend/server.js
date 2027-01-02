@@ -69,6 +69,32 @@ app.get("/womenData", getTableData("woman_wear"));
 
 // Start Server
 
+const tables = [
+  "acdata",
+  "bookdata",
+  "computerdata",
+  "fridgedata",
+  "furnituredata",
+  "kitchendata",
+  "mendata",
+  "mobiledata",
+  "speakerdata",
+  "tvdata",
+  "watchdata",
+  "woman_wear",
+];
+
+app.get("/wholeproductsData", async (req, res) => {
+  try {
+    const results = Promise.all(db.query(`select * from ${tables}`));
+    const allProducts = (await results).flatMap((results) => {
+      return results[0];
+    });
+    res.json(allProducts);
+  } catch (err) {
+    res.status(500).res.json({ error: error.message });
+  }
+});
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {

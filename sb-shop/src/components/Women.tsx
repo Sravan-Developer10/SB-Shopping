@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import "./Products.css";
+import { Link } from "react-router-dom";
 
 type womenType = {
   brand: string;
@@ -36,7 +37,10 @@ const Women = () => {
         {firstFiveComputerImages.map((item) => {
           return (
             <div key={item.id} className='mobile-single'>
-              <img src={item.image} alt={item.model} width={220} />
+              <Link to={`/womensingle/${item.id}`}>
+                <img src={item.image} alt={item.model} width={220} />
+              </Link>
+
               <h3>{item.product}</h3>
               <h4>{item.model}</h4>
               <h4>{item.price}</h4>

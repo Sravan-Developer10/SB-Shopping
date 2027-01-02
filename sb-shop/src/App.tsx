@@ -22,6 +22,14 @@ import TvPage from "./Pages/TvPage";
 import WatcheSinglePage from "./Singles/WatcheSinglePage";
 import ComputerSinglePage from "./Singles/ComputerSinglePage";
 import MenSinglePage from "./Singles/MenSinglePage";
+import WomenSinglePage from "./Singles/WomenSinglePage";
+import BookSinglePage from "./BookSingle";
+import FurnitureSinglePage from "./Singles/FurnitureSinglePage";
+import KitchenSinglePage from "./Singles/KitchenSinglePage";
+import FridgeSinglePage from "./Singles/FridgeSinglePage";
+import SpeakerSinglePage from "./Singles/SpeakerSinglePage";
+import AcSinglePage from "./Singles/AcSinglePage";
+import TvSinglePage from "./Singles/TvSinglePage";
 
 function App() {
   return (
@@ -45,14 +53,14 @@ function App() {
         <Route path='/watchessingle/:id' element={<WatcheSinglePage />} />
         <Route path='/computerssingle/:id' element={<ComputerSinglePage />} />
         <Route path='/menwearsingle/:id' element={<MenSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
-        <Route path='/mobilesingle/:id' element={<MobileSinglePage />} />
+        <Route path='/womensingle/:id' element={<WomenSinglePage />} />
+        <Route path='booksingle/:id' element={<BookSinglePage />} />
+        <Route path='/furnituresingle/:id' element={<FurnitureSinglePage />} />
+        <Route path='/kitchensingle/:id' element={<KitchenSinglePage />} />
+        <Route path='/fridgesingle/:id' element={<FridgeSinglePage />} />
+        <Route path='/speakersingle/:id' element={<SpeakerSinglePage />} />
+        <Route path='/acsingle/:id' element={<AcSinglePage />} />
+        <Route path='/tvsingle/:id' element={<TvSinglePage />} />
       </Routes>
     </>
   );

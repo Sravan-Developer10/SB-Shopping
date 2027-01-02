@@ -1,7 +1,36 @@
 /** @format */
 import { Link } from "react-router-dom";
 import "./Navbar.css";
+import { useEffect, useRef, useState } from "react";
+
+type wholeType = {
+  brand: string;
+  category: string;
+  description: string;
+  id: number;
+  image: string;
+  model: string;
+  price: string;
+  product: string;
+  type: string;
+};
+
 const Navbar = () => {
+  const [value, setValue] = useState<null | string>(null);
+
+  // const [data, setData] = useState<wholeType[]>([]);
+
+  const refData = useRef<HTMLInputElement>();
+
+  const inputChange = () => {
+    console.log(refData.current.value);
+    setValue(refData.current.value);
+  };
+
+  // useEffect(()=>{
+  //   fetch("")
+  // })
+
   return (
     <>
       <div className='nav-section'>
@@ -9,7 +38,14 @@ const Navbar = () => {
           <div className='logo'>SB-Shop</div>
         </Link>
         <div className='nav-input'>
-          <input type='text' name='' id='' />
+          <input
+            type='text'
+            name=''
+            id=''
+            ref={refData}
+            onInput={inputChange}
+          />
+          <span>{value}</span>
         </div>
         <div className='user-details'>
           <div className='user-account'>Signin</div>

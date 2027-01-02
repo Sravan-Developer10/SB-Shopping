@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { JSX } from "react/jsx-runtime";
 import Navbar from "../components/Navbar";
+import { Link } from "react-router-dom";
 
 type speakerPageType = {
   brand: string;
@@ -38,7 +39,9 @@ const SpeakerPage = (): JSX.Element => {
         {speakerPage.map((item: speakerPageType) => {
           return (
             <div key={item.id} className='mobile-single'>
-              <img src={item.image} alt={item.model} width={220} />
+              <Link to={`/speakersingle/${item.id}`}>
+                <img src={item.image} alt={item.model} width={220} />
+              </Link>
               <h3>{item.product}</h3>
               <h4>{item.model}</h4>
               <h4>{item.price}</h4>

@@ -1,6 +1,7 @@
 /** @format */
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { JSX } from "react/jsx-runtime";
 
 type fridgeType = {
@@ -39,7 +40,9 @@ const Fridge = (): JSX.Element => {
         {firstFiveFridge.map((item: fridgeType) => {
           return (
             <div key={item.id} className='mobile-single'>
-              <img src={item.image} alt={item.model} width={220} />
+              <Link to={`/fridgesingle/${item.id}`}>
+                <img src={item.image} alt={item.model} width={220} />
+              </Link>
               <h3>{item.product}</h3>
               <h4>{item.model}</h4>
               <h4>{item.price}</h4>
