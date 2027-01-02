@@ -70,7 +70,7 @@ app.get("/womenData", getTableData("woman_wear"));
 // Start Server
 
 const tables = [
-  "Woman_Wear",
+  " Woman_Wear",
   "acData",
   "bookData",
   "computerData",
@@ -92,7 +92,7 @@ app.get("/wholeproductsData", async (req, res) => {
     });
     res.json(allProducts);
   } catch (err) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: err.message });
   }
 });
 const PORT = process.env.PORT || 5000;
