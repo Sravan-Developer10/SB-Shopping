@@ -27,7 +27,7 @@ const Women = () => {
       .then((result) => {
         setComputer(result);
       });
-  });
+  }, []);
   const firstFiveComputerImages = computer.slice(0, 5);
 
   return (

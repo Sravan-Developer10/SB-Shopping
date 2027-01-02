@@ -10,5 +10,6 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react()],
-  base: "/SB-Shopping/",
+  // base: "/SB-Shopping/",
+  // base defines the base URL (root path) of your application.
 });
