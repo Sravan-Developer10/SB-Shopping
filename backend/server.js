@@ -70,18 +70,18 @@ app.get("/womenData", getTableData("woman_wear"));
 // Start Server
 
 const tables = [
-  "acdata",
-  "bookdata",
-  "computerdata",
-  "fridgedata",
-  "furnituredata",
-  "kitchendata",
-  "mendata",
-  "mobiledata",
-  "speakerdata",
-  "tvdata",
-  "watchdata",
-  "woman_wear",
+  "Woman_Wear",
+  "acData",
+  "bookData",
+  "computerData",
+  "fridgeData",
+  "furnitureData",
+  "kitchenData",
+  "menData",
+  "mobileData",
+  "speakerData",
+  "tvData",
+  "watches",
 ];
 
 app.get("/wholeproductsData", async (req, res) => {
