@@ -86,7 +86,7 @@ const tables = [
 
 app.get("/wholeproductsData", async (req, res) => {
   try {
-    const results = await Promise.all(db.query(`select * from ${tables}`));
+    const results = await Promise.all(db.query(`select * from '${tables}'`));
     const allProducts = results.flatMap((results) => {
       return results[0];
     });
